@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Мясорубка by:TT/psyna_tupa</title>
+<style>
+    body {
+        background: #0f0f0f;
+        color: #fff;
+        font-family: Arial, sans-serif;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+    }
+    .box {
+        width: 360px;
+        background: #1c1c1c;
+        padding: 20px;
+        border-radius: 12px;
+        box-shadow: 0 0 25px red;
+        text-align: center;
+    }
+    input {
+        width: 100%;
+        padding: 8px;
+        margin: 6px 0;
+        border-radius: 6px;
+        border: none;
+    }
+    button {
+        width: 100%;
+        padding: 10px;
+        margin-top: 10px;
+        background: crimson;
+        color: white;
+        border: none;
+        border-radius: 6px;
+        font-size: 16px;
+        cursor: pointer;
+    }
+    button:hover {
+        background: darkred;
+    }
+    img {
+        margin-top: 10px;
+        max-width: 100%;
+        border-radius: 10px;
+        display: none;
+    }
+    .result {
+        margin-top: 15px;
+        font-size: 18px;
+        font-weight: bold;
+    }
+</style>
+</head>
+<body>
+
+<div class="box">
+    <h2>🥩 Мясорубка судьбы TTpsyna_tupaTT</h2>
+
+    <input type="text" id="name" placeholder="Имя человека">
+
+    <input type="file" id="photo" accept="image/*">
+
+    <img id="preview">
+
+    <p>🔻 Шанс затянуть: <b>75%</b><br>🟢 Шанс выжить: <b>25%</b></p>
+
+    <button onclick="spin()">КРУТИТЬ</button>
+
+    <div class="result" id="result"></div>
+</div>
+
+<script>
+const photoInput = document.getElementById("photo");
+const preview = document.getElementById("preview");
+
+photoInput.addEventListener("change", () => {
+    const file = photoInput.files[0];
+    if (!file) return;
+    preview.src = URL.createObjectURL(file);
+    preview.style.display = "block";
+});
+
+function spin() {
+    const name = document.getElementById("name").value || "Неизвестный";
+    const chance = Math.random() * 100;
+
+    const result = document.getElementById("result");
+
+    if (chance < 75) {
+        result.innerHTML = `💀 ${name} затянуло в мясорубку!`;
+        result.style.color = "red";
+    } else {
+        result.innerHTML = `🎉 ${name} выжил! Сегодня повезло`;
+        result.style.color = "lime";
+    }
+}
+</script>
+
+</body>
+</html>
